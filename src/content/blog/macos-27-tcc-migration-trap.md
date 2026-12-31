@@ -66,17 +66,8 @@ Here is the record behind it. On macOS 27, a TCC profile's Accessibility grant
 writes a row to a new table in the TCC database, `managed_overrides`, with
 `auth_value` 2 (allowed). When the profile goes, that row stays, drops to
 `auth_value` 1 (not decided), and keeps a set of `flags` that stops the
-declaration from ever prompting. I reproduced it on a test Mac:
-
-| Step | iTerm's row in `managed_overrides` | `tccutil list` | Prompt when iTerm asks |
-| --- | --- | --- | --- |
-| granted by the TCC profile | `auth_value` 2, `flags` 352 | `granted` | n/a |
-| profile key removed, declaration in place | `auth_value` 1, `flags` 480 | `denied` | none |
-| after `sudo tccutil reset Accessibility com.googlecode.iterm2` | `auth_value` 1, `flags` 0 | `denied` until the user answers | yes, on iTerm's next start |
-
-That was the switch in one step: the profile key removed and the declaration
-added in the same change. The overlap ends the same way. I tested it on the
-same Mac with Ghostty, which had no TCC record to start with:
+declaration from ever prompting. I reproduced the usual migration on a test
+Mac with Ghostty, which had no TCC record to start with:
 
 | Step | Ghostty's row in `managed_overrides` | `tccutil list` |
 | --- | --- | --- |
